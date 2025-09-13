@@ -1,0 +1,33 @@
+<div id = "loginForm">
+  <div id = "textContainer">
+    <p>Login to foodVO</p>
+  </div>
+  <form [formGroup] = "loginForm" (ngSubmit) = "onSubmit()">
+    <div>
+      <input id = "email" formControlName="email" type="email" placeholder="Enter your email address">
+      
+      @if (loginForm.controls['email'].invalid  &&  submitted){
+        <small *ngIf = "loginForm.controls['email'].errors?.['required']" > Email is required </small>
+        <small *ngIf = "loginForm.controls['email'].errors?.['email']" > Enter a valid email format </small> 
+      }
+
+    </div>
+
+
+     <div>
+      <input id = "password" formControlName="password" type="password" placeholder="Enter your password address">
+
+      @if (loginForm.controls['password'].invalid && submitted){
+        <small *ngIf = "loginForm.controls['password'].errors?.['required']" > Password is required </small>
+        <small *ngIf = "loginForm.controls['password'].errors?.['minlength']" > Password must be at least 6 characters </small> 
+      }
+
+    </div>
+
+    <button type = "submit"> Log In</button>
+
+  </form>
+
+
+
+</div>

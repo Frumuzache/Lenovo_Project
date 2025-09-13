@@ -1,0 +1,28 @@
+<app-header [address] = "'Ion Iliescu'"> </app-header>
+
+<div class = order-container>
+    <div class = 'form-container'>
+        <form [formGroup] = "orderForm" (ngSubmit)="orderProducts()">
+            <input type = "text" pInputText placeholder = "First Name" /> 
+            <input type = "text" pInputText placeholder = "Last Name" />
+            <input type = "text" pInputText placeholder = "Address" />
+            <input type = "text" pInputText placeholder = "Zip Code" />
+            <input type = "number" pInputText placeholder = "City" />
+            <button type = "submit" > Order </button>
+        </form>
+    </div>
+    <div class = "product-container">
+
+        @for (item of products; track $index){
+            <div class = "product-item-container"> 
+                <p>  {{item.name}} </p>
+                <div> {{item.quantity}} x {{item.price}}$ </div>
+               
+            </div>
+        }
+        <div class = "total-container"> Total: {{totalCostCalculation()}}$ </div>
+    </div> 
+
+
+
+</div>

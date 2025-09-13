@@ -1,0 +1,24 @@
+.product-item-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.total-container{
+    text-align: center;
+}
+
+.order-container{
+    display: flex;
+    margin: 100px 0
+}
+
+.form-container{
+    flex: 1;
+    border-right: 1px solid white
+}
+
+.product-container{
+    flex: 1
+}

@@ -1,0 +1,32 @@
+<div>
+    <app-header [address]="'Ferentari'"></app-header>
+</div>
+
+<div id="restaurants">
+
+    <div class=restaurant-list>
+
+        @for (currentRestaurant of restaurants; track currentRestaurant.id){
+        <p-card [style]="{width: '350px', height: '400px', overflow: 'hidden'}">
+            <ng-template #header>
+                <div class="card-img">
+                    <img [src]=`${photoPath}${currentRestaurant.id}.jpg`>
+                </div>
+            </ng-template>
+
+            <ng-template #title> {{currentRestaurant.name}} </ng-template>
+            <ng-template #subtitle>
+                <i class="pi pi-star-fill"> {{currentRestaurant.rating}} </i>
+            </ng-template>
+
+            <ng-template #footer>
+                <p-button label="Visit" (onClick)="visitRestaurant(currentRestaurant.id.toString())"> </p-button>
+            </ng-template>
+
+        </p-card>
+        }      
+
+
+    </div>
+
+</div>
