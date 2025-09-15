@@ -26,6 +26,17 @@ const UserController = {
 
         res.status(200).json({message: 'User logged in!', token})
     },
+
+    registerUser : async (req, res) => {
+        const userData = req.body;
+        const users = AuthService.getAllUsers();
+        
+        if (users.find((currentUser) =>{ return currentUser.username === userData.username } ))
+            return res.status(409).send('An account with the same email already exists')
+
+        users.push(userData);
+        res.status(201).send({message: 'User registered!'})
+    }
     
     
 

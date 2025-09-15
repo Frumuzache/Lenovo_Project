@@ -1,0 +1,53 @@
+<div id = "registerForm">
+  <div id = "textContainer">
+    <p>Register to foodVO</p>
+  </div>
+  <form [formGroup] = "registerForm" (ngSubmit) = "onSubmit()">
+
+
+    <div>
+      <input id = "first name" formControlName="firstName" type="name" placeholder="Enter your first name">
+      
+      @if (registerForm.controls['email'].invalid  &&  submitted){
+        <small *ngIf = "registerForm.controls['email'].errors?.['required']" > First name is required </small>
+      }
+    </div>
+
+    <div>
+      <input id = "last name" formControlName="lastName" type="name" placeholder="Enter your last name">
+      
+      @if (registerForm.controls['email'].invalid  &&  submitted){
+        <small *ngIf = "registerForm.controls['email'].errors?.['required']" > Last name is required </small>
+      }
+    </div>
+    
+
+
+    <div>
+      <input id = "email" formControlName="email" type="email" placeholder="Enter your email address">
+      
+      @if (registerForm.controls['email'].invalid  &&  submitted){
+        <small *ngIf = "registerForm.controls['email'].errors?.['required']" > Email is required </small>
+        <small *ngIf = "registerForm.controls['email'].errors?.['email']" > Enter a valid email format </small> 
+      }
+
+    </div>
+
+
+     <div>
+      <input id = "password" formControlName="password" type="password" placeholder="Enter your password address">
+
+      @if (registerForm.controls['password'].invalid && submitted){
+        <small *ngIf = "registerForm.controls['password'].errors?.['required']" > Password is required </small>
+        <small *ngIf = "registerForm.controls['password'].errors?.['minlength']" > Password must be at least 6 characters </small> 
+      }
+
+    </div>
+
+    <button type = "submit"> Register</button>
+
+  </form>
+
+
+
+</div>
